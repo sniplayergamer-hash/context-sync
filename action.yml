@@ -1,5 +1,8 @@
 name: "context-sync"
-description: "Verify CLAUDE.md, .cursorrules, copilot-instructions.md, and GEMINI.md stay in sync with AGENTS.md under a strict token budget."
+description: 'Sync CLAUDE.md, .cursorrules, Copilot & GEMINI.md from AGENTS.md and detect context bloat.'
+branding:
+  icon: 'refresh-cw'
+  color: 'blue'
 inputs:
   source:
     description: "Canonical source file"

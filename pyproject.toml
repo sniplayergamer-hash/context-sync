@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "context-sync"
+version = "1.0.0"
+description = "Compile one canonical AGENTS.md into CLAUDE.md, .cursorrules, copilot-instructions.md, and GEMINI.md with strict token budgets and CI drift checks."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Echo (sniplayergamer-hash)" }]
+keywords = ["agents-md", "claude-md", "cursorrules", "copilot", "gemini-cli", "coding-agents", "context-engineering", "cli"]
+dependencies = []
+
+[project.scripts]
+context-sync = "context_sync.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

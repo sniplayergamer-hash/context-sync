@@ -1,0 +1,14 @@
+# context-sync
+
+> Compile one canonical AGENTS.md into CLAUDE.md, .cursorrules, .github/copilot-instructions.md, and GEMINI.md with strict token budgets and CI drift checks.
+
+## Core Documentation
+
+- [README](README.md): Quickstart, target-specific blocks, CI drift check, and comparison with AgentLint.
+- [Compiler](src/context_sync/compiler.py): Deterministic build and drift verification across all 4 coding-agent rule files.
+- [GitHub Action](action.yml): Drop-in CI gate to block stale or bloated agent rule files.
+
+## Optional
+
+- [Tests](tests/test_context_sync.py): Unit tests for conditional blocks, drift checks, and token budgets.
+- [License](LICENSE): MIT license.

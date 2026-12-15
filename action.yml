@@ -1,0 +1,17 @@
+name: "context-sync"
+description: "Verify CLAUDE.md, .cursorrules, copilot-instructions.md, and GEMINI.md stay in sync with AGENTS.md under a strict token budget."
+inputs:
+  source:
+    description: "Canonical source file"
+    required: false
+    default: "AGENTS.md"
+  max-tokens:
+    description: "Maximum allowed tokens per compiled target file"
+    required: false
+    default: "1500"
+runs:
+  using: "composite"
+  steps:
+    - name: Run context-sync check
+      shell: bash
+      run: PYTHONPATH="${{ github.action_path }}/src" python3 -m context_sync.cli check --source "${{ inputs.source }}" --max-tokens "${{ inputs.max-tokens }}"

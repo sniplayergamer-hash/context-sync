@@ -7,7 +7,7 @@ Maintaining 4 separate rule files by hand leads to silent contradictions and blo
 ## Quickstart
 
 ```bash
-pip install context-sync
+pip install git+https://github.com/sniplayergamer-hash/context-sync.git
 context-sync build --max-tokens 1500
 ```
 
@@ -55,6 +55,11 @@ Prefer minimal inline diffs over full file rewrites.
 python3 -m unittest discover -s tests -v
 ```
 
+
+## Honest Comparison (vs. ulesync & Native AGENTS.md)
+
+- **Native AGENTS.md support:** Modern versions of Cursor, Copilot, Gemini CLI, and Codex already read AGENTS.md directly. If your entire team only uses tools with native AGENTS.md support and you don't need token-budget enforcement, you may not need a sync tool at all.
+- **vs. ulesync / i-rules-sync:** Those are great Node/npm-based sync tools with broader target presets. context-sync is built specifically for **zero-dependency Python** repos that want deterministic compilation to CLAUDE.md / .cursorrules / Copilot / GEMINI.md **plus** a built-in context-diet linter (hard --max-tokens CI gate and directory-tree bloat detection).
 ## License
 
 MIT
